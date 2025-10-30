@@ -1,0 +1,50 @@
+1. Create a repository to frontend in GitHub and push the frontend code into it.
+
+2. Create a repository to backend in GitHub and push the backend code into it.
+
+3. Create two repositories in dockerhub(one r frontend and another for backend).
+
+4. Create a folder in your system which contains Dockerfile.frontend, Dockerfile.backend and fullstack-deployment.yaml file
+
+5. Open this folder in VSCODE
+
+6. Now, open Dockerfile.frontend and provide your frontend git repository url.
+
+7. Open Dockerfile.backend and provide your backend git repository url
+
+8. Now, create frontend and backend images (use dockerhub repository names to create the images) with the following commands:
+
+  docker build -f Dockerfile.frontend -t <<dockerhub_frontendimages>>:v1 .
+
+  docker build -f Dockerfile.backend -t <<dockerhub_backendimages>>:v1 .
+
+9. Now, log into Dockerhub using
+ docker login
+
+10. Now, push both frontend and backend images using
+	docker push <<frontend_image>>:v1
+	docker push <<backend_image>>:v1
+
+11. Now, deploy the application into Kubernetes using the following command
+
+kubectl apply -f fullstack-deployment.yaml
+
+This will generate the containers. 
+
+Now, check the application running in browser:
+
+localhost:30082/ecommerce (you can see the front end running)
+
+localhost:30083/back1 (you can see white label error)
+
+
+-------------------
+in VS code, kubectl get pods
+
+kubectl exec -it <<MySQL podname>> --mysql -uroot -proot
+
+mysql> show databses;
+MySQL>use ecommerce;
+mysql>show tables;
+
+
